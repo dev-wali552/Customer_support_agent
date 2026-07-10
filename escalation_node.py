@@ -10,6 +10,7 @@ class EscalationDecision(BaseModel):
     confidence : float = Field(
         description="0.0 to 1.0 — how well the retrieved context answers the question"
     )
+    reasoning: str = Field(description="One short sentence explaining the decision")
 
 escalation_template = """You are a triage judge for a customer support AI. You do NOT answer 
 the user's question. Your only job is to judge whether the retrieved context below is 
