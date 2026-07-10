@@ -40,4 +40,4 @@ async def chat(req: ChatRequest):
         {"messages": [("user", req.message)]},
         config=config
     )
-    return {"response": result["messages"][-1].content}
+    return {"response": result["messages"][-1].content, "action": result.get("action")}
