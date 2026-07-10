@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+langgraph
+langchain
+langchain-core
+langchain-groq
+langchain-cohere
+langchain-community
+langchain-text-splitters
+pydantic
+python-dotenv
+chromadb
+pysqlite3-binary
