@@ -1,3 +1,4 @@
+from classify_node import classify_intent
 from state import State
 from retrieval_node import retrieve, generate_answer
 from langgraph.graph import StateGraph, START, END
@@ -5,6 +6,15 @@ from escalation_node import decide
 from langgraph.checkpoint.memory import MemorySaver
 
 def build_graph(vectorstore):
+    async def intent_node(state: State) -> dict:
+        question = state["messages"][-1].content
+        decision = await classify_intent(question)
+        return {"intent": decision.intent}  # separate field now, not "action"
+
+    async def chit_chat_node(state: State) -> dict:
+        reply = "You're welcome! 😊 Let me know if you have any other questions."
+        return {"messages": [("assistant", reply)]}
+
     async def retrieval_node(state: State) -> dict:
         question = state["messages"][-1].content
         context = await retrieve(vectorstore, question)
@@ -29,8 +39,17 @@ def build_graph(vectorstore):
     builder.add_node("escalation_node", escalation_node)
     builder.add_node("answer_node", answer_node)
     builder.add_node("escalate_node", escalate_node)
+    builder.add_node("intent_node", intent_node)
+    builder.add_node("chit_chat_node", chit_chat_node)
 
-    builder.add_edge(START, "retrieval_node")
+
+    builder.add_edge(START, "intent_node")
+    builder.add_conditional_edges(
+        "intent_node",
+        lambda state: "retrieval_node" if state["intent"] == "question" else "chit_chat_node",
+        {"retrieval_node": "retrieval_node", "chit_chat_node": "chit_chat_node"}
+    )
+    builder.add_edge("chit_chat_node", END)
     builder.add_edge("retrieval_node", "escalation_node")
     builder.add_conditional_edges(
         "escalation_node",
