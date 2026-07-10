@@ -1,0 +1,56 @@
+GlowSuite — Salon & Spa Management Platform
+Company Overview & Support Knowledge Base
+
+ABOUT GLOWSUITE
+GlowSuite is a booking, payments, and client-management platform built for salons, spas, med-spas, dental clinics, Ayurvedic centers, and nail bars. We currently support over 1,200 businesses across the country, handling appointment scheduling, staff management, point-of-sale payments, and client retention tools in one dashboard.
+
+GETTING STARTED — ACCOUNT SETUP
+New accounts are created by signing up at glowsuite.com/signup with a business email. After signup, you'll be guided through a 4-step onboarding wizard: (1) Business Profile, (2) Staff Setup, (3) Service Menu, (4) Payment Gateway Connection. Most businesses complete onboarding in under 20 minutes.
+
+You do not need a credit card to start a free 14-day trial. After the trial, plans start at ₹1,499/month for the Starter tier (up to 3 staff members), ₹3,999/month for the Growth tier (up to 15 staff members), and a custom-priced Enterprise tier for businesses with more than 15 staff or multiple locations.
+
+PAYMENT GATEWAY SETUP
+GlowSuite integrates directly with Razorpay and PayU for accepting online payments and deposits. To connect your gateway: go to Settings → Payments → Connect Gateway, choose your provider, and follow the OAuth prompt to link your existing merchant account. If you don't have a Razorpay or PayU account yet, you can create one directly from that same screen — approval typically takes 1-2 business days from the payment provider's side, not from GlowSuite.
+
+Common payment gateway issues: if a client's card payment fails at checkout, this is almost always on the payment provider's side (insufficient funds, bank decline, or 3D-secure authentication timeout) rather than a GlowSuite issue. Ask the client to retry or use a different card. If your gateway shows "Not Connected" after setup, disconnect and reconnect it from the Payments settings page — this resolves the issue in the large majority of cases.
+
+BOOKING CONFIGURATION
+Each service you offer can be configured with its own duration, price, buffer time (time blocked before/after for cleanup), and which staff members are qualified to perform it. Go to Services → Add Service to configure a new one. Booking buffer times default to 10 minutes but can be adjusted per service.
+
+Clients can book online through your public booking page (yourbusiness.glowsuite.com) or you can book manually on their behalf from the dashboard calendar. Double-booking prevention is automatic and cannot be disabled — if a staff member is already booked in a time slot, that slot will not appear as available for other bookings with that staff member.
+
+Recurring appointments (e.g., monthly facials) can be set up from the client's profile page under "Book Recurring."
+
+CANCELLATION & REFUND POLICY
+Clients can cancel or reschedule online up to the cutoff time you configure per service (default: 24 hours before appointment). Cancellations made after the cutoff may be subject to the cancellation fee you've configured in Settings → Policies.
+
+Refunds for deposits or prepaid packages are processed by the salon/spa owner directly through their connected payment gateway dashboard (Razorpay/PayU), not through GlowSuite. GlowSuite does not hold or control client funds — we are a scheduling and management layer on top of your existing payment gateway.
+
+STAFF MANAGEMENT
+Add staff members under Settings → Staff → Add Staff Member. Each staff member gets their own login to view their schedule, mark availability, and see assigned bookings. Staff permissions can be set to "Standard" (view own schedule only) or "Manager" (view all schedules, edit services, view revenue reports).
+
+Staff schedules and time-off can be managed from each staff member's individual profile. Time-off blocks automatically remove that staff member's availability from the public booking page for the selected dates.
+
+CLIENT MANAGEMENT & MARKETING
+Every client who books gets an automatic profile storing their booking history, preferences, and notes your staff add. You can send automated appointment reminders via SMS and email — these are included in all plans and cannot be disabled per individual client, only globally from Settings → Notifications.
+
+Marketing campaigns (bulk SMS/email to your client list) are available on the Growth and Enterprise tiers only, not on Starter.
+
+MULTI-LOCATION SUPPORT
+Enterprise tier accounts can manage multiple business locations under one login, with location-specific staff, services, and booking pages. Starter and Growth tiers are limited to a single location.
+
+MOBILE APP
+GlowSuite has a mobile app (iOS and Android) for staff to view their schedule and for clients to book appointments. The business owner dashboard (full settings, reports, staff management) is currently web-only and does not have a dedicated mobile app version yet.
+
+DATA EXPORT
+Client lists and booking history can be exported as CSV from Settings → Data → Export. Financial/revenue reports can be exported as PDF from the Reports section.
+
+SUPPORT HOURS
+Our support team is available Monday to Saturday, 9 AM to 7 PM IST, via live chat and email at support@glowsuite.com. We do not currently offer 24/7 phone support.
+
+COMMON ONBOARDING ISSUES
+"I can't see the OTP for account verification" — check spam folder first; if not received within 5 minutes, use the "Resend OTP" button rather than requesting a new one via signup.
+
+"My staff member isn't showing up as available for booking" — this is almost always because their working hours haven't been set yet under their profile, or a time-off block is active. Check Staff → [Name] → Availability.
+
+"Clients aren't receiving reminder texts" — confirm the client's phone number was entered with the correct country code format during their first booking.
