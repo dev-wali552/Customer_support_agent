@@ -1,4 +1,7 @@
 from contextlib import asynccontextmanager
+__import__('pysqlite3')   #chromodb uses sqlite but render linux servers operate on an older version of sqlite which wont work so pysqlite-3 is used so that chromadb can use that instead of the old sqlite
+import sys
+sys.modules['sqlite3'] = sys.modules.pop('pysqlite3')  #tricking chromadb to use pysqlite3 instead of sqlite3 by renaming it
 from fastapi import FastAPI
 from pydantic import BaseModel
 from ingest import build_vectorstore
