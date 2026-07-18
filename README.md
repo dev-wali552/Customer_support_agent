@@ -4,8 +4,8 @@ A confidence-gated AI support agent built as a portfolio demo for [HireSupportAI
 
 This demo uses a fictional salon/spa SaaS company ("GlowSuite") and a sample knowledge base, showing the same architecture used for real HireSupportAI client builds, retrained on each client's actual documentation and support history.
 
-**Live demo:** *[add your Netlify link here]*
-**API:** *[add your Render link here]*
+**Live demo:** *[https://chipper-meerkat-6938c5.netlify.app]*
+
 
 ---
 
